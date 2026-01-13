@@ -1,7 +1,10 @@
 package Models;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
+
+import Controllers.VehiculeStatus;
 
 public class Vehicule implements Publisher{
     private static final double THRESHOLD_LOWBATTERY = 40;
@@ -11,7 +14,7 @@ public class Vehicule implements Publisher{
     private double batteryLevel;
     private double currentSpeed;
     private VehiculeMode vehiculeMode;
-
+    private VehiculeStatus  vehiculeStatus;
     public void advanceFrom(double distanceKm){
         vehiculeMode.advanceFrom(this, distanceKm);
 
@@ -29,6 +32,10 @@ public class Vehicule implements Publisher{
 
     public double getBatteryLevel() {
         return batteryLevel;
+    }
+
+    public VehiculeStatus getVehiculeStatus() {
+        return vehiculeStatus;
     }
 
     public void setBatteryLevel(double batteryLevel) {
