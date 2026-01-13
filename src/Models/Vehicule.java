@@ -1,8 +1,12 @@
 package Models;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Logger;
 
-import javax.swing.text.Position;
-
-public class Vehicule {
+public class Vehicule implements Publisher{
+    private static System.Logger logger = new Logger();
+    private static final double THRESHOLD_LOWBATTERY = 40;
+    private List<Subscriber> subscribers = new ArrayList<Subscriber>();
     private String id;
     private Position position;
     private double batteryLevel;
@@ -13,10 +17,16 @@ public class Vehicule {
         vehiculeMode.advanceFrom(this, distanceKm);
 
         position = calculateNewPosition(position, distanceKm);
+
+        if (batteryLevel < THRESHOLD_LOWBATTERY){
+            notifySubscribers();
+            logger.log("Low Battery : " + this.id);
+        }
     }
 
     public Position calculateNewPosition(Position position, double distanceKm){
         // logique
+        return new Position(0,0);
     }
 
     public double getBatteryLevel() {
@@ -57,5 +67,22 @@ public class Vehicule {
 
     public void setVehiculeMode(VehiculeMode vehiculeMode) {
         this.vehiculeMode = vehiculeMode;
+    }
+
+    @Override
+    public void registerSubscriber(Subscriber subscriber) {
+        subscribers.add(subscriber);
+    }
+
+    @Override
+    public void unregisterSubscriber(Subscriber subscriber) {
+        subscribers.remove(subscriber);
+    }
+
+    @Override
+    public void notifySubscribers() {
+        for (Subscriber subscriber : subscribers) {
+            subscriber.update(this.id, this.position);
+        }
     }
 }
