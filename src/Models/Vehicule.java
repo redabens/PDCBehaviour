@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.logging.Logger;
 
 public class Vehicule implements Publisher{
-    private static System.Logger logger = new Logger();
     private static final double THRESHOLD_LOWBATTERY = 40;
     private List<Subscriber> subscribers = new ArrayList<Subscriber>();
     private String id;
@@ -20,7 +19,6 @@ public class Vehicule implements Publisher{
 
         if (batteryLevel < THRESHOLD_LOWBATTERY){
             notifySubscribers();
-            logger.log("Low Battery : " + this.id);
         }
     }
 
